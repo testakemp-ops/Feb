@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 😜</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg,#ff4e50,#f9d423);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  .container {
+    text-align: center;
+    position: relative;
+  }
+
+  h1 {
+    color: white;
+    margin-bottom: 40px;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    position: relative;
+  }
+
+  button {
+    padding: 15px 35px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+  }
+
+  #yesBtn {
+    background: #2ecc71;
+    color: white;
+  }
+
+  #noBtn {
+    background: #e74c3c;
+    color: white;
+    position: relative;
+  }
+
+  #message {
+    display: none;
+    font-size: 26px;
+    color: white;
+    margin-top: 25px;
+    animation: pop 0.7s infinite alternate;
+  }
+
+  @keyframes pop {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+  }
+
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    animation: fall 3s linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-100vh) rotate(0); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Will you be my Valentine? 💘</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
+
+  <div id="message">
+    Yawwwwww, I know that you have an interest 😜
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+
+// NO button runs away endlessly
+function moveNo() {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+  noBtn.style.position = "absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+// Trigger on hover + touch
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+noBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+  moveNo();
+});
+
+// YES click → message + happy fireworks
+yesBtn.addEventListener("click", () => {
+  message.style.display = "block";
+  fireworks();
+});
+
+// Fireworks effect
+function fireworks() {
+  for (let i = 0; i < 60; i++) {
+    const f = document.createElement("div");
+    f.className = "confetti";
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.background = `hsl(${Math.random() * 360},100%,50%)`;
+    f.style.animationDuration = (Math.random() * 2 + 2) + "s";
+    document.body.appendChild(f);
+
+    setTimeout(() => f.remove(), 4000);
+  }
+}
+</script>
+
+</body>
+</html>
